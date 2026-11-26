@@ -27,9 +27,13 @@ Your task:
        approach you submit.
 """
 
+import heapq
 
+
+# This solution has a time complexity of O(n log k) and space complexity of O(k)
 def find_kth_largest(nums: list[int], k: int) -> int:
-    pass
+
+    return heapq.nlargest(k, nums)[-1]
 
 
 if __name__ == "__main__":
