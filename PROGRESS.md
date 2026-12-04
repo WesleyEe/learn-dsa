@@ -1,7 +1,7 @@
 # Progress Tracker
 
-**Current level:** Level 1 in progress — Units 1-3 complete
-**Current unit:** Unit 4 — Sorting & Binary Search
+**Current level:** Level 1 in progress — Units 1-4 complete
+**Current unit:** Unit 5 — Basic Recursion
 
 ## Level 0 — Foundations
 - [x] Big-O & complexity analysis (taught in Unit 1 concepts.md)
@@ -10,7 +10,7 @@
 - [x] Unit 1 — Complexity, Arrays & Strings
 - [x] Unit 2 — Two Pointers & Sliding Window
 - [x] Unit 3 — Hash Maps & Sets
-- [ ] Unit 4 — Sorting & Binary Search
+- [x] Unit 4 — Sorting & Binary Search
 - [ ] Unit 5 — Basic Recursion
 - [ ] **Level 1 review checkpoint**
 
@@ -100,3 +100,27 @@
   using a hashmap to find a complement/pair within one pass, always
   check membership *before* inserting the current element, so an element
   never matches against itself.
+
+- **2026-12-04 — Unit 4 complete (review checkpoint skipped by request).**
+  All 5 problems fuzz-verified, including hang-detection fuzzing for
+  Problem 4 (rotated array search) given its history of infinite-loop
+  risk. Recurring bug pattern this unit: **off-by-one boundary indices
+  derived from `mid` instead of the array's actual half-boundaries**
+  (Problem 4's original `nums[mid-1]`/`nums[mid+1]` caused both a wrong
+  "which half is sorted" check and an actual IndexError crash via
+  negative-index wraparound when `mid` landed at 0). Good debugging
+  dialogue on *why* `hi = mid` is always safe to narrow with but
+  `lo = mid` is not (floor-division bias: `mid` can equal `lo` but is
+  always strictly less than `hi` when `lo < hi`) — ended up simplifying
+  to a fully consistent `mid-1`/`mid+1` pattern on every narrowing step,
+  never keeping `mid` in the window anywhere, which is both correct and
+  easier to reason about than the mixed version. No bugs in Problems
+  1-3, 5 — binary search template, insert-position variant, first/last
+  position (dual biased search), and kth-largest via `heapq.nlargest`
+  were all clean on first or near-first submission.
+  **Open item:** Unit 4 review checkpoint was skipped at the user's
+  request to move straight to Unit 5 — revisit mixed binary-search
+  bending questions before certifying Level 1, and note the
+  check-before-insert ordering issue from Unit 3 is still unverified as
+  resolved (never got a direct answer to that checkpoint question
+  either).

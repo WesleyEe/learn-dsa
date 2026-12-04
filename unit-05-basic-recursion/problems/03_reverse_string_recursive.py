@@ -1,0 +1,38 @@
+"""
+Problem 3: Reverse a String Recursively
+
+Given a string `s`, return it reversed. You must use recursion (no
+loops, no slicing with [::-1], no built-in reverse) — the point is
+practicing how to express an iterative-feeling problem recursively.
+
+Example:
+    reverse_string("hello") -> "olleh"
+    reverse_string("") -> ""
+    reverse_string("a") -> "a"
+
+Constraints:
+    - 0 <= len(s) <= 1000 (kept small so recursion depth isn't an issue)
+
+Your task:
+    1. Base case: what's the simplest string you can reverse "for free"?
+    2. Recursive case: how can you express reverse(s) in terms of
+       reverse(some smaller slice of s), plus one character placed in the
+       right spot?
+    3. State final time and space complexity in a comment. (Careful: if
+       you build up a new string by concatenation at each level, string
+       concatenation itself has a cost — think about what that does to
+       your true time complexity across all the recursive calls.)
+"""
+
+
+def reverse_string(s: str) -> str:
+    pass
+
+
+if __name__ == "__main__":
+    assert reverse_string("hello") == "olleh"
+    assert reverse_string("") == ""
+    assert reverse_string("a") == "a"
+    assert reverse_string("ab") == "ba"
+    assert reverse_string("racecar") == "racecar"
+    print("All sample tests passed.")
