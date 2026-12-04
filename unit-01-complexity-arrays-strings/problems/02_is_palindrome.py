@@ -56,6 +56,7 @@ def is_palindrome(s: str) -> bool:
                 return True
 
         # At this point, both ptr should have an alphanumeric character
+        # If chars not the same, return False
         # Else, keep going
         if s[left_ptr_idx].lower() != s[right_ptr_idx].lower():
             return False

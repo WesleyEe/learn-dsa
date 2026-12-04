@@ -28,10 +28,10 @@ def move_zeroes(nums: list[int]) -> None:
     # The idea here
     # Avoid expensive operations on the array such as insert, use update instead
 
-    # Init a zero counter var, and a postition ptr at idx 0
+    # Init a zero counter var, and a position ptr at idx 0
     # Iterate down the array
     # For each zero value, increase the zero counter and DO NOT move the position ptr down
-    # For each non-zero value, update the position ptr idx with that value and move position ptr down by one
+    # For each non-zero value, update the position ptr value with that value, and move position ptr down by one
     # Update the last idxs of the array with the num of zeros in the zero counter (if there is at least 1 zero)
 
     # The time complexity of this soln is O(n) and the space complexity is O(1)
