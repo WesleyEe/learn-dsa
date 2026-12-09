@@ -22,8 +22,11 @@ Your task:
 """
 
 
+# Time complexity is O(n) and space complexity is O(n)
 def factorial(n: int) -> int:
-    pass
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
 
 
 if __name__ == "__main__":
