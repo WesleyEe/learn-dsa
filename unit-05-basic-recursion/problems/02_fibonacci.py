@@ -25,13 +25,30 @@ Your task:
        a comment.
 """
 
+from functools import lru_cache
 
+
+# Time complexity is O(2^n) and space complexity is O(n)
 def fibonacci_naive(n: int) -> int:
-    pass
+
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+
+    return fibonacci_naive(n - 1) + fibonacci_naive(n - 2)
 
 
+# Time complexity is O(n) and space complexity is O(n)
+@lru_cache(maxsize=None)
 def fibonacci_memo(n: int) -> int:
-    pass
+
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+
+    return fibonacci_memo(n - 1) + fibonacci_memo(n - 2)
 
 
 if __name__ == "__main__":
