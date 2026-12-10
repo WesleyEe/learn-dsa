@@ -28,8 +28,18 @@ Your task:
 """
 
 
+# Time complexity of O(logn) and space complexity of O(logn)
 def my_pow(x: float, n: int) -> float:
-    pass
+
+    if n == 0:
+        return 1
+    elif n == -1:
+        return 1 / x
+
+    if n % 2 == 1:  # odd case
+        return x * (my_pow(x, n // 2)) ** 2
+    else:
+        return my_pow(x, n // 2) ** 2
 
 
 if __name__ == "__main__":

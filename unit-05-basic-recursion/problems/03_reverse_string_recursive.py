@@ -34,6 +34,20 @@ def reverse_string(s: str) -> str:
     return s[-1] + reverse_string(s[:-1])
 
 
+## Better O(n) time and O(n) space complexity solution
+# def reverse_string(s: str) -> str:
+#     chars = list(s)
+
+#     def helper(lo: int, hi: int) -> None:
+#         if lo >= hi:
+#             return
+#         chars[lo], chars[hi] = chars[hi], chars[lo]
+#         helper(lo + 1, hi - 1)
+
+#     helper(0, len(chars) - 1)
+#     return "".join(chars)
+
+
 if __name__ == "__main__":
     assert reverse_string("hello") == "olleh"
     assert reverse_string("") == ""
