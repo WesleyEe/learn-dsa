@@ -25,8 +25,13 @@ Your task:
 """
 
 
+# Time complexity is O(n^2) and space complextiy is O(n^2)
 def reverse_string(s: str) -> str:
-    pass
+
+    if len(s) == 0:
+        return ""
+
+    return s[-1] + reverse_string(s[:-1])
 
 
 if __name__ == "__main__":
