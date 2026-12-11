@@ -1,7 +1,7 @@
 # Progress Tracker
 
-**Current level:** Level 1 in progress — Units 1-4 complete
-**Current unit:** Unit 5 — Basic Recursion
+**Current level:** Level 1 units complete, Level 1 checkpoint pending — starting Level 2
+**Current unit:** Unit 6 — Linked Lists
 
 ## Level 0 — Foundations
 - [x] Big-O & complexity analysis (taught in Unit 1 concepts.md)
@@ -11,8 +11,8 @@
 - [x] Unit 2 — Two Pointers & Sliding Window
 - [x] Unit 3 — Hash Maps & Sets
 - [x] Unit 4 — Sorting & Binary Search
-- [ ] Unit 5 — Basic Recursion
-- [ ] **Level 1 review checkpoint**
+- [x] Unit 5 — Basic Recursion
+- [ ] **Level 1 review checkpoint** (issued 2026-12-10, answers pending)
 
 ## Level 2 — Good local company assessments
 - [ ] Unit 6 — Linked Lists
@@ -124,3 +124,36 @@
   check-before-insert ordering issue from Unit 3 is still unverified as
   resolved (never got a direct answer to that checkpoint question
   either).
+
+- **2026-12-10 — Unit 5 complete.** All 5 problems fuzz-verified
+  (factorial, fibonacci naive-vs-memoized, recursive string reversal,
+  fast exponentiation, merge sort). Recurring theme this unit:
+  **complexity-comment errors specifically around call-stack space**,
+  distinct from Unit 1's pattern of hidden time-cost bugs — wrote O(n^2)
+  space for both fibonacci versions (actual: O(n), since recursive calls
+  don't stack simultaneously the way total-call-count might suggest) and
+  O(n log n) space for the naive string-reversal (actual: O(n^2), since
+  each of n stack frames holds a slice of decreasing size, summing to
+  n^2 — same hidden-slicing-cost lesson as Unit 1 but compounded by
+  recursion depth). Correctly self-caught that nothing in these problems
+  technically prevents trivially calling the Python builtin
+  (`x ** n`, `sorted()`) instead of implementing the algorithm — good
+  critical awareness that these constraints are self-imposed exercises,
+  not enforced ones, same as real take-home assessments. Two real bugs
+  in merge sort: using `or` instead of `and` in the two-pointer merge
+  loop condition (caused IndexError once one list was exhausted but the
+  loop kept running because of the other list), and `append` instead of
+  `extend` when flushing a leftover slice (silently nested a sublist
+  inside the result, surfacing later as a confusing
+  `TypeError: '<=' not supported between instances of 'int' and 'list'`
+  once that corrupted list got used as an input to a later merge step
+  one level up the recursion) — both self-fixed correctly after tracing.
+  **Open items carried forward, now THREE unresolved:** (1) Unit 3's
+  check-before-insert ordering question, (2) Unit 4's binary-search
+  bending checkpoint, (3) Unit 5 = Level 1 checkpoint itself. Issued a
+  combined Level 1 review checkpoint on 2026-12-10 covering all three
+  plus a pattern-recognition question across two pointers/sliding
+  window/binary search/recursion — answers pending. Do not certify
+  Level 1 until this checkpoint is actually graded, even though Level 2
+  (Unit 6 — Linked Lists) has already been scaffolded at the user's
+  request to keep moving in parallel.

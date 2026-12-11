@@ -20,7 +20,11 @@ A structured, project-based path from "rusty, informal DS&A knowledge" to
    - Point out the idiomatic/optimal approach if yours wasn't
    - Write a short summary of what you now know solidly vs. what's shaky
 5. At the end of each unit there's a **review checkpoint** — a few mixed
-   problems pulling from everything so far, to make sure it stuck.
+   problems pulling from everything so far, to make sure it stuck. These
+   are written to a file in `checkpoints/` (e.g.
+   `checkpoints/level-1-review.md`) with space to fill in your answers
+   directly in the file, rather than answering inline in chat. Tell me
+   "review [checkpoint name]" once you've filled it in.
 6. Only new units are scaffolded as you reach them — I'll create unit
    folders on demand so we're not staring at 15 empty folders on day one.
    `PROGRESS.md` tracks where you are.
