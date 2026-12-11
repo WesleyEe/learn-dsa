@@ -26,12 +26,38 @@ Your task:
 from list_node import ListNode
 
 
+# Time complexity is O(n) and space complexity is O(n)
 def build_linked_list(values: list) -> ListNode | None:
-    pass
+
+    if len(values) == 0:
+        return None
+
+    head_node = ListNode(values[0])
+    curr_node = head_node
+
+    for idx in range(1, len(values)):
+        next_node = ListNode(values[idx])
+        curr_node.next = next_node
+        curr_node = next_node
+
+    return head_node
 
 
+# Time complexity is O(n) and space complexity is O(n)
 def linked_list_to_list(head: ListNode | None) -> list:
-    pass
+
+    if head is None:
+        return []
+
+    result = [head.val]
+
+    curr_node = head.next
+
+    while curr_node is not None:
+        result.append(curr_node.val)
+        curr_node = curr_node.next
+
+    return result
 
 
 if __name__ == "__main__":
