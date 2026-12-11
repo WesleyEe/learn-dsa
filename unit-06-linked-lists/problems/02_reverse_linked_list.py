@@ -21,8 +21,42 @@ Your task:
 from list_node import ListNode
 
 
+# Time complexity is O(n) and space complexity is O(1)
 def reverse_list(head: ListNode | None) -> ListNode | None:
-    pass
+
+    if head is None:
+        return None
+
+    prev_node = None
+    curr_node = head
+
+    while curr_node:
+        next_node = curr_node.next
+        curr_node.next = prev_node
+        prev_node = curr_node
+        curr_node = next_node
+
+    return prev_node
+
+
+# Recursive approach
+# Time complexity of O(n) and space complexity of O(n) because of the call stack
+def reverse_list_recursive(
+    head: ListNode | None, prev: ListNode | None
+) -> ListNode | None:
+
+    if head is None:
+        return None
+
+    if head.next is None:
+        head.next = prev
+        return head
+
+    curr = head
+    next = curr.next
+    curr.next = prev
+
+    return reverse_list_recursive(next, curr)
 
 
 if __name__ == "__main__":
