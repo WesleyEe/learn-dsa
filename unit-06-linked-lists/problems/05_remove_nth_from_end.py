@@ -34,8 +34,30 @@ Your task:
 from list_node import ListNode
 
 
+# Time complexity of O(n) and space complexity of O(1)
 def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:
-    pass
+    if head is None:
+        return None
+    if n == 0:
+        return head
+
+    back = ListNode()
+    back.next = head
+    front = head
+
+    for _ in range(n):
+        front = front.next
+
+    while front is not None:
+        back = back.next
+        front = front.next
+
+    if back.next is head:
+        return head.next
+
+    else:
+        back.next = back.next.next
+        return head
 
 
 if __name__ == "__main__":
