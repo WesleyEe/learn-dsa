@@ -29,8 +29,27 @@ Your task:
 from list_node import ListNode
 
 
+# Time complexity of O(n) and space complexity of O(1)
+# The gap between slow and fast inside the cycle shrink by exactly 1 each step (since fast gains 2 and slow gains 1), so it can never "jump over" a meeting point
 def has_cycle(head: ListNode | None) -> bool:
-    pass
+
+    if head is None or head.next is None:
+        return False
+
+    slow = head.next
+    fast = head.next.next
+
+    while fast:
+        if slow is fast:
+            return True
+
+        slow = slow.next
+        if fast.next:
+            fast = fast.next.next
+        else:
+            return False
+
+    return False
 
 
 def _build_with_cycle(values: list, pos: int) -> ListNode | None:
