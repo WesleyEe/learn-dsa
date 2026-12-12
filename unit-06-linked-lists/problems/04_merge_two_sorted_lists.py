@@ -25,10 +25,41 @@ Your task:
 from list_node import ListNode
 
 
-def merge_two_lists(
-    list1: ListNode | None, list2: ListNode | None
-) -> ListNode | None:
-    pass
+# Time complexity of O(n) and space complexity of O(1)
+def merge_two_lists(list1: ListNode | None, list2: ListNode | None) -> ListNode | None:
+
+    if list1 is None and list2 is None:
+        return None
+    elif list1 is None:
+        return list2
+    elif list2 is None:
+        return list1
+
+    curr = None
+    while list1 is not None and list2 is not None:
+        if list1.val <= list2.val:
+            if curr is None:
+                curr = list1
+                head = list1
+            else:
+                curr.next = list1
+                curr = curr.next
+            list1 = list1.next
+        else:
+            if curr is None:
+                curr = list2
+                head = list2
+            else:
+                curr.next = list2
+                curr = curr.next
+            list2 = list2.next
+
+    if list1 is None:
+        curr.next = list2
+    elif list2 is None:
+        curr.next = list1
+
+    return head
 
 
 if __name__ == "__main__":
