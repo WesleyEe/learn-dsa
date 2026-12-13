@@ -1,7 +1,7 @@
 # Progress Tracker
 
-**Current level:** Level 1 units complete, Level 1 checkpoint pending — starting Level 2
-**Current unit:** Unit 6 — Linked Lists
+**Current level:** Level 1 units complete, Level 1 checkpoint pending — Level 2 in progress
+**Current unit:** Unit 7 — Stacks & Queues
 
 ## Level 0 — Foundations
 - [x] Big-O & complexity analysis (taught in Unit 1 concepts.md)
@@ -15,7 +15,7 @@
 - [ ] **Level 1 review checkpoint** (issued 2026-12-10, answers pending)
 
 ## Level 2 — Good local company assessments
-- [ ] Unit 6 — Linked Lists
+- [x] Unit 6 — Linked Lists (review checkpoint skipped by request)
 - [ ] Unit 7 — Stacks & Queues
 - [ ] Unit 8 — Trees & BSTs
 - [ ] Unit 9 — Recursion & Backtracking
@@ -157,3 +157,30 @@
   Level 1 until this checkpoint is actually graded, even though Level 2
   (Unit 6 — Linked Lists) has already been scaffolded at the user's
   request to keep moving in parallel.
+
+- **2026-12-12 — Unit 6 complete (review checkpoint skipped by
+  request).** All 5 problems fuzz-verified (build/traverse, reverse
+  iterative + recursive, cycle detection, merge two sorted lists, remove
+  nth from end). Recurring bug theme this unit: **failing to actually
+  wire up the `.next` link a return value depends on**, not pointer-math
+  errors — Problem 2's recursive reversal had its base case return the
+  new head without first setting `head.next = prev` (silently truncated
+  the result to one node), and Problem 5 wrote `back = ListNode` (the
+  class itself, no `()`) instead of a real dummy instance, which
+  monkey-patched a class attribute onto `ListNode` and only produced
+  correct output by accident (confirmed via fuzz test showing the
+  leftover polluted class attribute after a run). Also caught and
+  self-fixed two earlier bugs in the recursive reversal: a stray `while`
+  loop mixed into the recursion caused actual infinite recursion/hang,
+  and the recursive call's return value being discarded instead of
+  propagated up. Problems 1, 3, 4 were clean on first submission bar
+  one complexity-comment fix (Problem 1's `build_linked_list` claimed
+  O(1) space while allocating n nodes — should be O(n); same category of
+  space-complexity error that recurred repeatedly in Unit 5).
+  **Open items unchanged, still THREE unresolved + now Unit 6's skipped
+  checkpoint as a fourth:** Level 1 checkpoint (issued 2026-12-10) is
+  still unanswered — do not certify Level 1 until it's graded. Unit 6's
+  review checkpoint was skipped at the user's request to move straight
+  to Unit 7, same as Unit 4's skip — consider bundling a Unit 6 checkpoint
+  into the eventual Level 2 review checkpoint if it never gets issued
+  standalone.
