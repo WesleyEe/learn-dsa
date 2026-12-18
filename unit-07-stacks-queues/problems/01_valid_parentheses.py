@@ -22,7 +22,7 @@ Your task:
 """
 
 
-# Time complexity is O(n) while space complexity is O(n)
+# Time complexity is O(n) and space complexity is O(n)
 def is_valid(s: str) -> bool:
 
     stack = []

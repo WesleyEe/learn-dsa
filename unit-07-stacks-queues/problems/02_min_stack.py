@@ -31,21 +31,29 @@ Your task:
 """
 
 
+# Time complexity of  O(1) for each operation and overall space complexity of O(n)
 class MinStack:
     def __init__(self):
-        pass
+        self.min_stack = []
+        self.tracking_stack = []
 
     def push(self, val: int) -> None:
-        pass
+        self.min_stack.append(val)
+        if len(self.tracking_stack) == 0:
+            self.tracking_stack.append(val)
+        elif val <= self.tracking_stack[-1]:
+            self.tracking_stack.append(val)
 
     def pop(self) -> None:
-        pass
+        popped_val = self.min_stack.pop()
+        if popped_val == self.tracking_stack[-1]:
+            self.tracking_stack.pop()
 
     def top(self) -> int:
-        pass
+        return self.min_stack[-1]
 
     def get_min(self) -> int:
-        pass
+        return self.tracking_stack[-1]
 
 
 if __name__ == "__main__":
