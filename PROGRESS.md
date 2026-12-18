@@ -1,7 +1,7 @@
 # Progress Tracker
 
 **Current level:** Level 1 units complete, Level 1 checkpoint pending — Level 2 in progress
-**Current unit:** Unit 7 — Stacks & Queues
+**Current unit:** Unit 8 — Trees & BSTs
 
 ## Level 0 — Foundations
 - [x] Big-O & complexity analysis (taught in Unit 1 concepts.md)
@@ -16,7 +16,7 @@
 
 ## Level 2 — Good local company assessments
 - [x] Unit 6 — Linked Lists (review checkpoint skipped by request)
-- [ ] Unit 7 — Stacks & Queues
+- [x] Unit 7 — Stacks & Queues (review checkpoint skipped by request)
 - [ ] Unit 8 — Trees & BSTs
 - [ ] Unit 9 — Recursion & Backtracking
 - [ ] Unit 10 — Sorting Algorithms Deep Dive
@@ -184,3 +184,35 @@
   to Unit 7, same as Unit 4's skip — consider bundling a Unit 6 checkpoint
   into the eventual Level 2 review checkpoint if it never gets issued
   standalone.
+
+- **2026-12-18 — Unit 7 complete (review checkpoint skipped by
+  request).** All 5 problems fuzz-verified (valid parentheses, min
+  stack, daily temperatures, queue via two stacks, sliding window
+  maximum). Two real bugs this unit: Problem 3 initialized its result
+  array with `-1` instead of `0` for "no warmer day found," patched
+  narrowly for only the last index instead of fixed at the source — any
+  non-last day with no future warmer day (e.g. the hottest day
+  mid-array) stayed wrong; fixed by defaulting to 0 and deleting the
+  special-cased last-index patch. Problem 5's first submission stored
+  *values* in the monotonic deque instead of *indices* (diverging from
+  the hint), which broke on duplicate values — both window-eviction
+  ("has the front fallen out of range") and "evict the exact element
+  that left" are unanswerable from a value alone once duplicates exist;
+  fuzz-tested this and got 1396/5000 failures, rewrote with indices at
+  the user's explicit request to fix it myself (not the usual
+  explain-and-let-them-fix pattern) given they asked directly — also
+  caught and fixed a secondary latent bug in the same function where
+  smaller values were silently dropped during initial window build
+  instead of being popped-and-kept-eligible, losing values that could
+  become the max of a later window. Problems 1, 2, 4 were clean
+  (`ListNode`-style shared `list_node.py` pattern carried over as
+  `MyQueue`'s two-stack design; `MinStack` correctly handled duplicate
+  minimums via `<=` rather than `<`). Also caught my own authoring typo
+  in 04's docstring (`self.in = []`, `in` is a reserved keyword) when
+  the user asked for hints before writing code — good catch prompted by
+  the user's own question, not something I verified proactively first.
+  **Open items unchanged, now FIVE unresolved:** Level 1 checkpoint
+  (2026-12-10, still unanswered, blocks Level 1 certification), plus
+  skipped review checkpoints for Units 4, 6, and 7. Scaffolded Unit 8
+  (Trees & BSTs) immediately at the user's request to keep moving
+  without reviewing Unit 7's checkpoint first.
