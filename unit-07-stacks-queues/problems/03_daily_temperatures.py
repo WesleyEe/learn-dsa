@@ -20,8 +20,17 @@ Your task:
 """
 
 
+# Time complexity of O(n) and space complexity of O(n)
 def daily_temperatures(temperatures: list) -> list:
-    pass
+
+    result = [0] * len(temperatures)
+    stack = []  # indices, values at these indices are in decreasing order
+    for i, temp in enumerate(temperatures):
+        while stack and temperatures[stack[-1]] < temp:
+            popped_idx = stack.pop()
+            result[popped_idx] = i - popped_idx
+        stack.append(i)
+    return result
 
 
 if __name__ == "__main__":
