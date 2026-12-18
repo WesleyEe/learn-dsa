@@ -32,21 +32,37 @@ Your task:
 """
 
 
+# Time complexity of O(1) amortized for each operation, and space complexity of O(n)
 class MyQueue:
     def __init__(self):
-        pass
+        self.in_stack = []
+        self.out_stack = []
 
     def push(self, x: int) -> None:
-        pass
+        self.in_stack.append(x)
 
     def pop(self) -> int:
-        pass
+        if len(self.out_stack) != 0:
+            return self.out_stack.pop()
+        else:
+            while len(self.in_stack) != 0:
+                popped_num = self.in_stack.pop()
+                self.out_stack.append(popped_num)
+            return self.out_stack.pop()
 
     def peek(self) -> int:
-        pass
+        if len(self.out_stack) != 0:
+            return self.out_stack[-1]
+        else:
+            while len(self.in_stack) != 0:
+                popped_num = self.in_stack.pop()
+                self.out_stack.append(popped_num)
+            return self.out_stack[-1]
 
     def empty(self) -> bool:
-        pass
+        if len(self.in_stack) == 0 and len(self.out_stack) == 0:
+            return True
+        return False
 
 
 if __name__ == "__main__":
