@@ -30,8 +30,23 @@ Your task:
 from collections import deque
 
 
+# Time complexity of O(n) and space complexity of O(n)
 def max_sliding_window(nums: list, k: int) -> list:
-    pass
+    result = []
+    max_deque = deque()  # indices, values at these indices are decreasing
+
+    for i, num in enumerate(nums):
+        while max_deque and nums[max_deque[-1]] < num:
+            max_deque.pop()
+        max_deque.append(i)
+
+        if max_deque[0] <= i - k:
+            max_deque.popleft()
+
+        if i >= k - 1:
+            result.append(nums[max_deque[0]])
+
+    return result
 
 
 if __name__ == "__main__":
